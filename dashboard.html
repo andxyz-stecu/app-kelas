@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Kelas Modern</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fa-solid fa-graduation-cap"></i> Web Kelas </div>
+    <div class="nav-menu">
+      <button class="nav-btn active" onclick="switchTab('info', event)"><i class="fa-solid fa-bullhorn"></i> <span>Info</span></button>
+      <button class="nav-btn" onclick="switchTab('kas', event)"><i class="fa-solid fa-wallet"></i> <span>Kas</span></button>
+      <button class="nav-btn" onclick="switchTab('jadwal', event)"><i class="fa-solid fa-calendar-days"></i> <span>Jadwal</span></button>
+      <button class="nav-btn" onclick="switchTab('piket', event)"><i class="fa-solid fa-broom"></i> <span>Piket</span></button>
+      <button class="nav-btn" onclick="switchTab('siswa', event)"><i class="fa-solid fa-users"></i> <span>Siswa</span></button>
+      <button class="nav-btn" onclick="switchTab('account', event)"><i class="fa-solid fa-user-gear"></i> <span>Akun</span></button>
+    </div>
+  </nav>
+
+  <!-- CONTAINER -->
+  <main class="container">
+
+    <!-- TAB 1: INFO -->
+    <section id="tab-info" class="tab-content active">
+      <div class="header-section">
+        <h2><i class="fa-solid fa-bullhorn icon-title"></i> Pengumuman Kelas</h2>
+        <button id="btn-tambah-info" class="btn btn-primary" onclick="openModal('info')"><i class="fa-solid fa-plus"></i> Tambah Info</button>
+      </div>
+      <div id="info-list" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 2: KAS KELAS -->
+    <section id="tab-kas" class="tab-content">
+      <div class="header-section">
+        <h2><i class="fa-solid fa-wallet icon-title"></i> Transaksi Kas Kelas</h2>
+        <button id="btn-tambah-kas" class="btn btn-primary" onclick="openModal('kas')"><i class="fa-solid fa-plus"></i> Catat Kas</button>
+      </div>
+      <div id="kas-summary"></div>
+      <div id="kas-list" class="table-container"></div>
+    </section>
+
+    <!-- TAB 3: JADWAL PELAJARAN -->
+    <section id="tab-jadwal" class="tab-content">
+      <div class="header-section">
+        <h2><i class="fa-solid fa-calendar-days icon-title"></i> Jadwal Pelajaran</h2>
+        <button id="btn-tambah-jadwal" class="btn btn-primary" onclick="openModal('jadwal')"><i class="fa-solid fa-plus"></i> Atur Jadwal</button>
+      </div>
+      <div id="jadwal-list" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 4: JADWAL PIKET -->
+    <section id="tab-piket" class="tab-content">
+      <div class="header-section">
+        <h2><i class="fa-solid fa-broom icon-title"></i> Jadwal Piket Kebersihan</h2>
+        <button id="btn-tambah-piket" class="btn btn-primary" onclick="openModal('piket')"><i class="fa-solid fa-plus"></i> Atur Piket</button>
+      </div>
+      <div id="piket-list" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 5: MANAJEMEN SISWA -->
+    <section id="tab-siswa" class="tab-content">
+      <div class="header-section">
+        <h2><i class="fa-solid fa-users icon-title"></i> Data Siswa Kelas</h2>
+        <button id="btn-tambah-siswa" class="btn btn-primary" onclick="openModal('siswa')"><i class="fa-solid fa-user-plus"></i> Tambah Siswa</button>
+      </div>
+      <div id="siswa-list" class="table-container"></div>
+    </section>
+
+    <!-- TAB 6: ACCOUNT -->
+    <section id="tab-account" class="tab-content">
+      <h2><i class="fa-solid fa-id-card icon-title"></i> Profil Saya</h2>
+      <div class="card profile-card">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="profile-info">
+          <h3 id="acc-nama">-</h3>
+          <p><strong>Username:</strong> <span id="acc-username">-</span></p>
+          <p><strong>Jabatan / Role:</strong> <span id="acc-role" class="badge badge-role">-</span></p>
+        </div>
+        <button onclick="logout()" class="btn btn-danger btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Keluar / Logout</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CONTAINER (Pop-up Form) -->
+  <div id="modal-container" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Judul Modal</h3>
+        <button class="btn-close" onclick="closeModal()">&times;</button>
+      </div>
+
+      <!-- Form Siswa (Sudah disatukan & dilengkapi URL Foto + HP) -->
+      <form id="form-siswa" class="modal-form hidden" onsubmit="submitSiswa(event)">
+        <div class="form-group">
+          <label>Nomor Absen</label>
+          <input type="number" id="siswa-absen" placeholder="Contoh: 1" required>
+        </div>
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="siswa-nama" placeholder="Contoh: Ahmad Rizky" required>
+        </div>
+        <div class="form-group">
+          <label>URL Foto Profil (Opsional)</label>
+          <input type="url" id="siswa-foto" placeholder="https://... atau kosongkan untuk avatar otomatis">
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input type="text" id="siswa-hp" placeholder="Contoh: 08123456789">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Siswa</button>
+        </div>
+      </form>
+      
+      <!-- Form Info -->
+      <form id="form-info" class="modal-form hidden" onsubmit="submitInfo(event)">
+        <div class="form-group">
+          <label>Judul Pengumuman</label>
+          <input type="text" id="info-judul" placeholder="Contoh: Tugas Fisika" required>
+        </div>
+        <div class="form-group">
+          <label>Isi Pengumuman</label>
+          <textarea id="info-isi" rows="4" placeholder="Tulis rincian pengumuman..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Info</button>
+        </div>
+      </form>
+
+      <!-- Form Kas -->
+      <form id="form-kas" class="modal-form hidden" onsubmit="submitKas(event)">
+        <div class="form-group">
+          <label>Nama Siswa / Keterangan</label>
+          <input type="text" id="kas-nama" placeholder="Contoh: Dodi / Beli Spidol" required>
+        </div>
+        <div class="form-group">
+          <label>Jumlah (Rp)</label>
+          <input type="number" id="kas-jumlah" placeholder="Contoh: 10000" min="500" required>
+        </div>
+        <div class="form-group">
+          <label>Tipe Transaksi</label>
+          <select id="kas-tipe" required>
+            <option value="masuk">Uang Masuk (+)</option>
+            <option value="keluar">Uang Keluar (-)</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Kas</button>
+        </div>
+      </form>
+
+      <!-- Form Jadwal -->
+      <form id="form-jadwal" class="modal-form hidden" onsubmit="submitJadwal(event)">
+        <div class="form-group">
+          <label>Hari</label>
+          <select id="jadwal-hari" required>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mata Pelajaran (Pisahkan dengan koma)</label>
+          <input type="text" id="jadwal-mapel" placeholder="Contoh: Matematika, B. Indonesia, PJOK" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
+        </div>
+      </form>
+
+      <!-- Form Piket -->
+      <form id="form-piket" class="modal-form hidden" onsubmit="submitPiket(event)">
+        <div class="form-group">
+          <label>Hari</label>
+          <select id="piket-hari" required>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nama Petugas Piket (Pisahkan dengan koma)</label>
+          <input type="text" id="piket-anggota" placeholder="Contoh: Budi, Siti, Agus, Ani" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Piket</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- MODAL KONFIRMASI HAPUS (Custom Alert/Confirm Pop-up) -->
+  <div id="modal-confirm" class="modal-overlay hidden">
+    <div class="modal-card modal-confirm-card">
+      <div class="modal-confirm-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 id="confirm-title">Hapus Data?</h3>
+      <p id="confirm-message">Apakah kamu yakin ingin menghapus data ini? Aksi ini tidak dapat dibatalkan.</p>
+      <div class="modal-footer confirm-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Batal</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

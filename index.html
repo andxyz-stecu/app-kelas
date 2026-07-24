@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    <h2>Login</h2>
+    <p class="subtitle">Masukan username & password</p>
+    
+    <div id="alert-error" class="alert hidden">Username atau Password salah!</div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit" class="btn-primary">Masuk</button>
+    </form>
+    
+    <div class="hint">
+      <small><strong>Note:</strong><br>
+      Jika akun tidak terdaftar silahkan hubungi ketua kelas</small>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
