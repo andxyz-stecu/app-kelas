@@ -29,11 +29,12 @@ Aplikasi ini memiliki 3 level hak akses utama:
 
 ## ⚙️ Cara Menambah, Mengedit, atau Mengubah Role User
 
-Data akun disimpan di file **`db.js`** pada *array* `initialDB.users`. 
+Data akun disimpan di file **`data.js`** pada *array* `initialDB.users`. 
 
-### 🛠️ Struktur Data Akun (`db.js`)
+### 🛠️ Struktur Data Akun (`data.js`)
 
-Buka file **`db.js`** dan cari bagian `users`:
+Buka file **`data.js`** dan cari bagian `users`:
+Contoh untuk tabel users
 
 ```javascript
 users: [
